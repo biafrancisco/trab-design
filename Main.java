@@ -13,14 +13,14 @@ class Main {
         empresa.cadastrarDesenvolvedor("123", 0);
         empresa.cadastrarDesenvolvedor("789", 0);
 
-        empresa.gerarRelatorio("projeto");
-
         String[] cpfs = {"123", "456"};
         empresa.cadastrarAtividade("churras", 10, "casa da bia", cpfs, "confraternização", "festa");
     
-        empresa.gerarRelatorio("atividade");
+        String[] cpfs2 = {"123", "456", "789"};
     
-
+        empresa.cadastrarAtividade("niver da debora", 1, "n sei", cpfs2, "aniversario", "mais festa");
+    
+        empresa.gerarRelatorio("atividade");
 
 
     }

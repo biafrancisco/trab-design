@@ -12,4 +12,13 @@ class ItemFiscal {
 
     public void setTipo(String tipo) { this.tipo = tipo; }
     public String getTipo() { return this.tipo; }
+
+    public String relataItemFiscal() {
+        
+        String texto = "Data: " + this.getData() + "\n";
+        texto += "Valor: " + this.getValor() + "\n";
+        texto += "Tipo: " + this.getTipo() + "\n";
+
+        return texto;
+    }
 }

@@ -45,7 +45,4 @@ class Projeto {
         devs.add(dev);
     }
 
-    // public void associar(Desenvolvedor dev) {
-
-    // }
 }

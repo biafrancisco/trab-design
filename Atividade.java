@@ -43,4 +43,24 @@ class Atividade {
         p.setAtividade(this);
         participantes.add(p);
     }
+
+    public String relataAtividade() {
+        
+        String texto = "Nome: " + this.nome + "\n";
+        texto += "Duração: " + this.duracao + " minutos\n";
+        texto += "Local: " + this.local + "\n";
+        texto += "Objetivo: " + this.objetivo + "\n";
+        texto += "Resumo: " + this.resumo + "\n";
+        texto += "Participantes:\n";
+
+        if (this.participantes.isEmpty()) {
+            texto += " - Nenhum participante inscrito.\n";
+        } else {
+            for (Participante p : this.participantes) {
+                texto += " - " + p.getNome() + "\n";
+            }
+        }
+
+        return texto;
+    }
 }
