@@ -1,0 +1,10 @@
+Relatório de Atividades
+
+Nome: a
+Duração: 2 minutos
+Local: r
+Objetivo: r
+Resumo: r
+Participantes:
+ - manu
+

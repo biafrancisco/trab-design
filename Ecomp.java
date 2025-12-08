@@ -83,4 +83,16 @@ class Ecomp {
         p.put(projeto.getNumProjeto(), projeto);
     }
 
+    public void cadastrarItemFiscal(String data, float valor, String tipo) {
+        ItemFiscal item = new ItemFiscal();
+        item.setData(data);
+        item.setValor(valor);
+        item.setTipo(tipo);
+
+        // chave = tamanho atual do mapa
+        int id = itens.size();
+        itens.put(id, item);
+}
+
+
 }
