@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 class Ecomp {
 
@@ -31,9 +32,10 @@ class Ecomp {
         r.gerarArquivo(tipo, dados);
     }
 
-    public void cadastrarProjeto(String dataInicio, String prazo, String descricao, String contrato) {
-        Projeto projeto = new Projeto(dataInicio, prazo, descricao, contrato);
-        this.adicionarProjeto(projeto);
+    public void cadastrarProjeto(String dataInicio, String prazo, String descricao, String contrato, Scanner in) {
+        Projeto projeto = new Projeto(dataInicio, prazo, descricao, contrato, in);
+        projeto.setNumProjeto(p.size());
+        p.put(projeto.getNumProjeto(), projeto);
     }
 
     public void cadastrarAtividade(String nome, int duracao, String local, String[] participantes, String objetivo, String resumoAtividade) {
@@ -41,7 +43,7 @@ class Ecomp {
         atividade.setNumAtividade(a.size());
         a.put(atividade.getNumAtividade(), atividade);
         for (int i = 0; i < participantes.length; i++) {
-            Ecomper membro = this.buscarEcomper(participantes[i]);
+            Ecomper membro = e.get(participantes[i]);
             if (membro != null) {
                 Participante part = new Participante(membro);
                 atividade.vinculaMembroAtividade(part);
@@ -51,13 +53,13 @@ class Ecomp {
 
     public void cadastrarMembro(String nome, String cpf, String email, String cargo) {
         Ecomper membro = new Ecomper(nome, cpf, email, cargo);
-        this.adicionarEcomper(membro);
+        e.put(membro.getCpf(), membro);
     }
 
     public void cadastrarDesenvolvedor(String cpf, int numProjeto) {
-        Projeto projeto = this.buscarProjeto(numProjeto);
+        Projeto projeto = p.get(numProjeto);
         if (projeto != null) {
-            Ecomper membro = this.buscarEcomper(cpf);
+            Ecomper membro = e.get(cpf);
             if (membro != null) {
                 Desenvolvedor dev = new Desenvolvedor(membro);
                 projeto.adicionarDesenvolvedor(dev);
@@ -65,34 +67,10 @@ class Ecomp {
         }
     }
 
-    // funções dos Maps
-    public Ecomper buscarEcomper(String cpf) {
-        return e.get(cpf);
-    }
-
-    public void adicionarEcomper(Ecomper membro) {
-        e.put(membro.getCpf(), membro);
-    }
-
-    public Projeto buscarProjeto(int numProjeto) {
-        return p.get(numProjeto);
-    }
-
-    public void adicionarProjeto(Projeto projeto) {
-        projeto.setNumProjeto(p.size());
-        p.put(projeto.getNumProjeto(), projeto);
-    }
-
     public void cadastrarItemFiscal(String data, float valor, String tipo) {
-        ItemFiscal item = new ItemFiscal();
-        item.setData(data);
-        item.setValor(valor);
-        item.setTipo(tipo);
-
-        // chave = tamanho atual do mapa
+        ItemFiscal item = new ItemFiscal(data, valor, tipo);
         int id = itens.size();
         itens.put(id, item);
-}
-
+    }
 
 }

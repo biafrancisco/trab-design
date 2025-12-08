@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 class Projeto {
 
@@ -31,13 +32,29 @@ class Projeto {
 
     public List<Desenvolvedor> getDesenvolvedores() { return this.devs; }
 
-    public Projeto(String dataInicio, String prazo, String descricao, String contrato) {
+    public Projeto(String dataInicio, String prazo, String descricao, String contrato, Scanner in) {
         this.setDataInicio(dataInicio);
         this.setPrazo(prazo);
         this.setDescricao(descricao);
         this.setContrato(contrato);
-        // tem que receber os dados do cliente
-        //this.setCliente(new Cliente(nome, email, cpf_cnpj, telefone, contato, this));
+
+        System.out.println("Dados do cliente");
+        System.out.print("Nome: ");
+        String nome = in.nextLine();
+        
+        System.out.print("Email: ");
+        String email = in.nextLine();
+
+        System.out.print("CPF ou CNPJ: ");
+        String cpf_cnpj = in.nextLine();
+
+        System.out.print("Telefone: ");
+        String telefone = in.nextLine();
+
+        System.out.print("Contato: ");
+        String contato = in.nextLine();
+        
+        this.setCliente(new Cliente(nome, email, cpf_cnpj, telefone, contato, this));   
     }
 
     public void adicionarDesenvolvedor(Desenvolvedor dev) {

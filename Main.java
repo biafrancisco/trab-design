@@ -54,7 +54,7 @@ class Main {
                     System.out.print("Contrato: ");
                     String contrato = in.nextLine();
 
-                    empresa.cadastrarProjeto(dataInicio, prazo, desc, contrato);
+                    empresa.cadastrarProjeto(dataInicio, prazo, desc, contrato, in);
                     System.out.println("Projeto cadastrado!");
                 break;
 
@@ -135,7 +135,7 @@ class Main {
                 break;
             }
 
-        } while (opcao != 6);
+        } while (opcao != 7);
 
         in.close();
     }

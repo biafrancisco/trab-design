@@ -21,4 +21,11 @@ class ItemFiscal {
 
         return texto;
     }
+
+    public ItemFiscal(String data, float valor, String tipo) {
+        this.setData(data);
+        this.setValor(valor);
+        this.setTipo(tipo);
+    }
+
 }
